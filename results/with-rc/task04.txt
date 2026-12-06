@@ -1,0 +1,44 @@
+I (273) main_task: Calling app_main()
+I (273) TASK04: Polling debounce started
+I (273) TASK04: Polling interval: 10 ms
+I (273) TASK04: Debounce threshold: 50 ms
+I (2913) TASK04: Press count: 1
+I (3073) TASK04: Button released. Ready
+I (3643) TASK04: Press count: 2
+I (3783) TASK04: Button released. Ready
+I (4433) TASK04: Press count: 3
+I (4573) TASK04: Button released. Ready
+I (5143) TASK04: Press count: 4
+I (5293) TASK04: Button released. Ready
+I (5933) TASK04: Press count: 5
+I (6103) TASK04: Button released. Ready
+I (6793) TASK04: Press count: 6
+I (6983) TASK04: Button released. Ready
+I (7523) TASK04: Press count: 7
+I (7683) TASK04: Button released. Ready
+I (8233) TASK04: Press count: 8
+I (8383) TASK04: Button released. Ready
+I (8943) TASK04: Press count: 9
+I (9113) TASK04: Button released. Ready
+I (9813) TASK04: Press count: 10
+I (9993) TASK04: Button released. Ready
+I (10443) TASK04: Press count: 11
+I (10623) TASK04: Button released. Ready
+I (11133) TASK04: Press count: 12
+I (11303) TASK04: Button released. Ready
+I (11803) TASK04: Press count: 13
+I (11973) TASK04: Button released. Ready
+I (12443) TASK04: Press count: 14
+I (12603) TASK04: Button released. Ready
+I (13113) TASK04: Press count: 15
+I (13273) TASK04: Button released. Ready
+I (13723) TASK04: Press count: 16
+I (13853) TASK04: Button released. Ready
+I (14423) TASK04: Press count: 17
+I (14603) TASK04: Button released. Ready
+I (15063) TASK04: Press count: 18
+I (15223) TASK04: Button released. Ready
+I (15703) TASK04: Press count: 19
+I (15853) TASK04: Button released. Ready
+I (16433) TASK04: Press count: 20
+I (16623) TASK04: Button released. Ready
