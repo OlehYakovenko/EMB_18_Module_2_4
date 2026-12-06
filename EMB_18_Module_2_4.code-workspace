@@ -1,12 +1,8 @@
 {
 	"folders": [
 		{
-			"path": "."
-		},
-		{
 			"path": "task01-no-debounce"
 		},
-
 		{
 			"path": "task02-time-based"
 		},
@@ -15,6 +11,10 @@
 		},
 		{
 			"path": "task04-polling"
+		},
+		{
+			"name": "EMB_18_Module_2_5",
+			"path": "../EMB_18_Module_2_5"
 		}
 	],
 	"settings": {}
