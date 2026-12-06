@@ -1,0 +1,48 @@
+age header.
+I (240) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (246) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (253) main_task: Started on CPU0
+I (273) main_task: Calling app_main()
+I (273) TASK04: Polling debounce started
+I (273) TASK04: Polling interval: 10 ms
+I (273) TASK04: Debounce threshold: 50 ms
+I (3813) TASK04: Press count: 1
+I (4003) TASK04: Button released. Ready
+I (4703) TASK04: Press count: 2
+I (4873) TASK04: Button released. Ready
+I (5493) TASK04: Press count: 3
+I (5643) TASK04: Button released. Ready
+I (6173) TASK04: Press count: 4
+I (6363) TASK04: Button released. Ready
+I (6953) TASK04: Press count: 5
+I (7133) TASK04: Button released. Ready
+I (7643) TASK04: Press count: 6
+I (7793) TASK04: Button released. Ready
+I (8443) TASK04: Press count: 7
+I (8583) TASK04: Button released. Ready
+I (9303) TASK04: Press count: 8
+I (9473) TASK04: Button released. Ready
+I (10083) TASK04: Press count: 9
+I (10243) TASK04: Button released. Ready
+I (10913) TASK04: Press count: 10
+I (11103) TASK04: Button released. Ready
+I (11693) TASK04: Press count: 11
+I (11853) TASK04: Button released. Ready
+I (12413) TASK04: Press count: 12
+I (12573) TASK04: Button released. Ready
+I (13133) TASK04: Press count: 13
+I (13273) TASK04: Button released. Ready
+I (13923) TASK04: Press count: 14
+I (14073) TASK04: Button released. Ready
+I (14663) TASK04: Press count: 15
+I (14813) TASK04: Button released. Ready
+I (15373) TASK04: Press count: 16
+I (15513) TASK04: Button released. Ready
+I (16103) TASK04: Press count: 17
+I (16253) TASK04: Button released. Ready
+I (16933) TASK04: Press count: 18
+I (17113) TASK04: Button released. Ready
+I (17643) TASK04: Press count: 19
+I (17793) TASK04: Button released. Ready
+I (18403) TASK04: Press count: 20
+I (18543) TASK04: Button released. Ready

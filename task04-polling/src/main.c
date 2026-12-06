@@ -1,70 +1,130 @@
+
+#include <stdint.h>
+
 #include "driver/gpio.h"
+#include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
-#include "esp_log.h"
-#include "esp_err.h"
 
-#define BUTTON_PIN GPIO_NUM_5
+#define BTN_GPIO GPIO_NUM_5
+#define POLLING_MS 10
+#define DEBOUNCE_MS 50
 
-static const char *TAG = "TASK01";
+static const char *TAG = "TASK04";
 
-static TaskHandle_t button_task_handle = NULL;
+typedef enum {
+    RELEASED,
+    PRESS_DEBOUNCE,
+    PRESSED,
+    RELEASE_DEBOUNCE
+} button_state_t;
 
-static void button_isr_handler(void *arg)
+static button_state_t state = RELEASED;
+
+static uint32_t stable_ms = 0;
+static uint32_t press_count = 0;
+
+/* GPIO configuration without interrupts */
+static void setup_button(void)
 {
-    BaseType_t higher_priority_task_woken = pdFALSE;
+    gpio_config_t config = {
+        .pin_bit_mask = 1ULL << BTN_GPIO,
+        .mode = GPIO_MODE_INPUT,
+        .pull_up_en = GPIO_PULLUP_DISABLE,
+        .pull_down_en = GPIO_PULLDOWN_DISABLE,
+        .intr_type = GPIO_INTR_DISABLE
+    };
 
-    vTaskNotifyGiveFromISR(
-        button_task_handle,
-        &higher_priority_task_woken
-    );
+    ESP_ERROR_CHECK(gpio_config(&config));
+}
 
-    if (higher_priority_task_woken == pdTRUE) {
-        portYIELD_FROM_ISR();
+/* Button state machine */
+static void process_button(void)
+{
+    int level = gpio_get_level(BTN_GPIO);
+
+    switch (state) {
+
+        case RELEASED:
+
+            if (level == 0) {
+                stable_ms = 0;
+                state = PRESS_DEBOUNCE;
+            }
+
+            break;
+
+        case PRESS_DEBOUNCE:
+
+            if (level == 0) {
+
+                stable_ms += POLLING_MS;
+
+                if (stable_ms >= DEBOUNCE_MS) {
+
+                    state = PRESSED;
+                    stable_ms = 0;
+                    press_count++;
+
+                    ESP_LOGI(
+                        TAG,
+                        "Press count: %lu",
+                        (unsigned long)press_count
+                    );
+                }
+
+            } else {
+                stable_ms = 0;
+                state = RELEASED;
+            }
+
+            break;
+
+        case PRESSED:
+
+            if (level == 1) {
+                stable_ms = 0;
+                state = RELEASE_DEBOUNCE;
+            }
+
+            break;
+
+        case RELEASE_DEBOUNCE:
+
+            if (level == 1) {
+
+                stable_ms += POLLING_MS;
+
+                if (stable_ms >= DEBOUNCE_MS) {
+
+                    stable_ms = 0;
+                    state = RELEASED;
+
+                    ESP_LOGI(
+                        TAG,
+                        "Button released. Ready"
+                    );
+                }
+
+            } else {
+                stable_ms = 0;
+                state = PRESSED;
+            }
+
+            break;
     }
 }
 
 void app_main(void)
 {
-    button_task_handle = xTaskGetCurrentTaskHandle();
+    setup_button();
 
-    gpio_config_t config = {
-        .pin_bit_mask = (1ULL << BUTTON_PIN),
-        .mode = GPIO_MODE_INPUT,
-        .pull_up_en = GPIO_PULLUP_DISABLE,
-        .pull_down_en = GPIO_PULLDOWN_DISABLE,
-        .intr_type = GPIO_INTR_NEGEDGE
-    };
-
-    ESP_ERROR_CHECK(gpio_config(&config));
-
-    ESP_ERROR_CHECK(gpio_install_isr_service(0));
-
-    ESP_ERROR_CHECK(gpio_isr_handler_add(
-        BUTTON_PIN,
-        button_isr_handler,
-        NULL
-    ));
-
-    uint32_t interrupt_count = 0;
-
-    ESP_LOGI(TAG, "Task 01: No debounce");
-    ESP_LOGI(TAG, "Waiting for button interrupts...");
+    ESP_LOGI(TAG, "Polling debounce started");
+    ESP_LOGI(TAG, "Polling interval: 10 ms");
+    ESP_LOGI(TAG, "Debounce threshold: 50 ms");
 
     while (1) {
-        uint32_t events = ulTaskNotifyTake(
-            pdTRUE,
-            portMAX_DELAY
-        );
-
-        for (uint32_t i = 0; i < events; i++) {
-            interrupt_count++;
-
-            ESP_LOGI(
-                TAG,
-                "Interrupt count: %lu",
-                (unsigned long)interrupt_count
-            );
-        }
+        process_button();
+        vTaskDelay(pdMS_TO_TICKS(POLLING_MS));
     }
 }
