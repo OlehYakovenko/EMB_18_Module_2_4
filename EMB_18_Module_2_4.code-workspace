@@ -1,0 +1,21 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "task01-no-debounce"
+		},
+
+		{
+			"path": "task02-time-based"
+		},
+		{
+			"path": "task03-state-based"
+		},
+		{
+			"path": "task04-polling"
+		}
+	],
+	"settings": {}
+}
